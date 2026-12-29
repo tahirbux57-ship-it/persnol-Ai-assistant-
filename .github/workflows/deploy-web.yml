@@ -1,18 +1,9 @@
-name: Deploy Orbit AI Web App
+name: Deploy JARVIS Web App
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - 'index.html'
-      - 'app.js'
-      - 'style.css'
-      - 'vite.config.js'
-      - 'package.json'
-      - 'manifest.webmanifest'
-      - 'icon.svg'
-      - 'sw.js'
-      - '.github/workflows/deploy-web.yml'
+    paths: ['index.html','app.js','style.css','vite.config.js','package.json','manifest.webmanifest','icon.svg','sw.js','.github/workflows/deploy-web.yml']
 permissions:
   contents: read
   pages: write
