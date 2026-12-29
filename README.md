@@ -1,38 +1,32 @@
-# Orbit AI — Personal Assistant
+# JARVIS — Personal AI Assistant
 
-A responsive web app that can be installed as a PWA and wrapped as an Android app with Capacitor.
+Personal-use web/PWA and Android app with AI chat, voice input/output, Android intent shortcuts, public webpage reading and local text knowledge.
 
-## Features
-- Gemini AI chat (bring your own free API key)
-- Roman Urdu, Urdu and English conversations
-- Public webpage reader powered by Jina Reader
-- Local notes and text/CSV/JSON/Markdown knowledge
-- Chat history stored in browser local storage
-- Responsive mobile-first UI and PWA install support
-- GitHub Actions workflow to build a debug Android APK
+## AI setup
+Create a Gemini API key at https://aistudio.google.com/apikey and add it in JARVIS Settings. A compatible free-tier quota may be available; quotas and model availability can change. The key is stored in browser local storage, so this is for personal testing only.
 
-## Run locally
+## Voice and Android actions
+Tap the microphone while the app is open to dictate a command. Voice recognition depends on Android WebView/browser support and microphone permission. Optional spoken AI replies use device text-to-speech.
+Supported command shortcuts include:
+- "Play [song]" — opens YouTube search for the song; select a result to play.
+- "Open YouTube / WhatsApp / Instagram / Facebook / Chrome / Spotify / Maps / Camera / Settings" — sends an Android app intent.
+- "Call +countrycode number" — opens the phone dialer with the number; user confirms the call.
+- "Set alarm for 6:30 AM" — opens Android Clock alarm UI; user saves it.
+
+These are intent-based shortcuts, not unrestricted device control. JARVIS does not silently read contacts, messages, notifications, files or operate other apps. Always-on background "Hey JARVIS" hotword detection is not implemented; keep the app open and tap the microphone. Android/OEM policies and installed apps can affect intent handling.
+
+## Web and knowledge
+The web reader uses Jina Reader to extract text from publicly accessible pages. Login-protected, paywalled or anti-bot pages may fail. Text/Markdown/CSV/JSON notes are stored locally and included in AI context. Chat history and knowledge are not cloud-synced. Avoid submitting sensitive private information to third-party AI services.
+
+## Build Android
+GitHub → Actions → **Build JARVIS Android APK** → Run workflow. Download the APK artifact after the run succeeds. This workflow produces a debug APK, not a Play Store-signed release.
+
+## Deploy web
+GitHub → Actions → **Deploy JARVIS Web App** → Run workflow. Enable GitHub Pages with GitHub Actions as the source in repository Settings → Pages if required.
+
+## Development
 ```bash
 npm install
 npm run dev
+npm run build
 ```
-
-## Connect AI
-1. Open the app and choose **Settings & API key**.
-2. Create a key at https://aistudio.google.com/apikey.
-3. Paste it into Settings. It is stored in local browser storage on this device.
-4. The app currently uses `gemini-2.5-flash`; check model availability and free quota in Google AI Studio.
-
-## Android APK
-Push to `main`, then open GitHub → Actions → **Build Orbit AI Android APK** → Run workflow. Download the `orbit-ai-debug-apk` artifact after the workflow succeeds. This is a debug APK, not a Play Store release-signed APK.
-
-## Deploy web version
-The project builds to `dist/`. Deploy that folder to any static host (GitHub Pages, Netlify, Cloudflare Pages). For GitHub Pages, configure the deployment base path if publishing under a repository subpath.
-
-## Important security and limitations
-- This is a personal-use starter, not a secure multi-user service. A key stored in browser storage can be extracted by anyone with access to that device/browser. Never commit API keys or use a personal key on a shared public site.
-- Free model quotas, model names and provider terms can change. Check the live AI Studio dashboard.
-- Web reader can only extract publicly accessible pages; sites with logins, anti-bot protections, paywalls or restrictive CORS may fail.
-- Uploaded files are currently parsed locally for text formats. PDF and DOCX extraction are not implemented yet; convert them to TXT or copy their text into a note.
-- Chat history and knowledge remain in local browser storage; there is no cloud sync or account system yet.
-- A public launch should use a server-side API proxy, authentication, rate limits, encrypted storage and explicit consent before processing private data.
