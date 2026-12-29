@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18"><meta name="description" content="Your private AI workspace for chat, web research and personal documents.">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
+<title>Orbit AI — Personal Assistant</title>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+<div class="brand"><div class="brand-mark">✦</div><div><b>ORBIT AI</b><small>PERSONAL ASSISTANT</small></div></div>
+<button class="new-chat" id="newChat">＋ New conversation</button>
+<div class="side-label">WORKSPACE</div>
+<button class="side-link active" data-view="chat">◉ <span>AI Chat</span></button>
+<button class="side-link" data-view="research">⌕ <span>Web research</span></button>
+<button class="side-link" data-view="files">▤ <span>My knowledge</span></button>
+<div class="side-label history-label">RECENT CHATS</div><div id="history" class="history"></div>
+<div class="sidebar-bottom"><button id="settingsBtn" class="side-link">⚙ <span>Settings & API key</span></button><div class="user-chip"><div class="avatar">T</div><div><b>Personal workspace</b><small>Stored on this device</small></div></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Menu">☰</button><div><span class="top-title" id="viewTitle">AI Chat</span><span class="status"><i></i> Your workspace</span></div><button class="icon-btn" id="topSettings" aria-label="Settings">⚙</button></header>
+<section class="view active" id="chatView">
+<div class="welcome" id="welcome"><div class="orb">✦</div><p class="eyebrow">YOUR PERSONAL AI</p><h1>What can I help<br><span>you accomplish?</span></h1><p class="muted">Ask questions, research websites, or work with your own files.</p>
+<div class="suggestions"><button class="suggestion" data-prompt="Help me plan my day and prioritize my tasks.">✧ Plan my day</button><button class="suggestion" data-prompt="Explain a difficult topic in simple Roman Urdu.">⌘ Explain a topic</button><button class="suggestion" data-prompt="Help me write a professional job application.">✎ Write something</button><button class="suggestion" data-prompt="Give me a step-by-step plan to build a website.">◇ Build a website</button></div></div>
+<div class="messages" id="messages"></div>
+<div class="composer-wrap"><div class="composer"><textarea id="prompt" rows="1" placeholder="Message Orbit AI…"></textarea><div class="composer-tools"><span>Enter to send · Shift + Enter for new line</span><button class="send-btn" id="sendBtn" aria-label="Send">↑</button></div></div><p class="disclaimer">AI can make mistakes. Verify important information and sources.</p></div>
+</section>
+<section class="view" id="researchView"><div class="page-heading"><p class="eyebrow">LIVE WEB RESEARCH</p><h1>Explore the web.</h1><p class="muted">Read a public webpage and ask AI to analyze its content.</p></div><div class="panel"><label for="webUrl">Website URL</label><div class="url-row"><input id="webUrl" type="url" placeholder="https://example.com/article"><button id="readUrl" class="primary">Read website</button></div><p class="hint">Public pages only. Some websites block automated reading or require login.</p><div id="webStatus" class="hint"></div></div><div id="webResult" class="panel hidden"><div class="panel-title">PAGE CONTENT</div><div id="webContent" class="web-content"></div><button id="askAboutWeb" class="primary">Ask AI about this page</button></div></section>
+<section class="view" id="filesView"><div class="page-heading"><p class="eyebrow">YOUR PRIVATE KNOWLEDGE</p><h1>Bring your knowledge.</h1><p class="muted">Add text notes or documents for this device's AI workspace.</p></div><div class="panel"><label for="fileInput">Upload text-based files</label><input id="fileInput" type="file" accept=".txt,.md,.csv,.json,.pdf,.docx" multiple><p class="hint">TXT, MD, CSV, JSON, PDF and DOCX. Files are processed in your browser and stored locally. Keep sensitive documents off third-party AI APIs.</p></div><div class="panel"><label for="noteInput">Save a personal note</label><textarea id="noteInput" rows="4" placeholder="Write useful information for your assistant…"></textarea><button id="saveNote" class="primary">Save note</button></div><div id="fileList" class="file-list"></div></section>
+</main>
+</div>
+<div class="modal hidden" id="settingsModal"><div class="modal-card"><button class="modal-close" id="closeSettings">×</button><p class="eyebrow">CONFIGURATION</p><h2>Connect your AI</h2><p class="muted">Add a free Gemini API key. It stays in this browser/device and is not included in the app source code.</p><label for="apiKey">Gemini API key</label><input id="apiKey" type="password" placeholder="Paste your API key"><div class="modal-actions"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a free API key ↗</a><button class="primary" id="saveKey">Save key</button></div><p class="hint">Free-tier quotas and model availability can change. Do not use this client-side key on a shared/public device. For a public multi-user launch, add a secured backend proxy.</p></div></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>
